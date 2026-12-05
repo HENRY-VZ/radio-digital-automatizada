@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Radio Online</title>
+<style>
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0f1115;
+    color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  p.status { color: #9aa0a6; margin-top: 0; }
+  .player-box {
+    background: #1a1d24;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  audio { width: 320px; margin-top: 1rem; }
+  button {
+    background: #4f46e5;
+    border: none;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+  <div class="player-box">
+    <h1>📻 Mi Radio Online</h1>
+    <p class="status">Transmisión en vivo</p>
+    <button onclick="play()">▶ Escuchar ahora</button>
+    <br>
+    <audio id="player" controls preload="none">
+      <source src="/stream" type="audio/mpeg">
+      Tu navegador no soporta audio HTML5.
+    </audio>
+  </div>
+
+  <script>
+    function play() {
+      const player = document.getElementById('player');
+      player.src = "/stream?t=" + Date.now(); // evita cache
+      player.play();
+    }
+  </script>
+</body>
+</html>
